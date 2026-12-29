@@ -966,27 +966,6 @@ class SessionStateManager {
     }
   }
 
-  // Reset session state (for new video)
-  resetCurrentSession() {
-    try {
-      const session = this.getCurrentSession();
-      if (session) {
-        session.skipAttempts = 0;
-        session.lastSkipAttempt = 0;
-        session.skipSuccessful = false;
-        session.detectionHistory = [];
-        session.errors = [];
-        session.sessionStartTime = Date.now();
-      }
-    } catch (error) {
-      errorHandler.handleError(
-        error,
-        "SessionStateManager.resetCurrentSession",
-        true
-      );
-    }
-  }
-
   // Clean up old sessions (memory management)
   cleanupOldSessions(maxAge = 3600000) {
     // 1 hour default
